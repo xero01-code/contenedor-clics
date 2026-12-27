@@ -1,0 +1,43 @@
+body {
+  /* Sin margen por defecto: así 100vh no genera scroll sobrante */
+  margin: 0;
+  background: #090979;
+  background: linear-gradient(
+    0deg,
+    rgba(9, 9, 121, 1) 52%,
+    rgba(0, 212, 255, 1) 100%
+  );
+}
+
+.contenedor-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 100vh; 
+  min-height: 100dvh; 
+}
+
+.contenedor-clic img {
+  display: block;
+  width: clamp(8rem, min(50vw, 45dvh), 20rem);
+  max-width: 100%;
+  height: auto;
+}
+.contenedor-clic {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+.acomulador-clics {
+  color: #fff;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+}
+.contenedor-clic:hover {
+  cursor: pointer;
+}
+.contenedor-clic:active {
+  transform: scale(1.5);
+  transition: 0.1s;
+}
