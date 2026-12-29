@@ -1,43 +1,72 @@
-body {
-  /* Sin margen por defecto: así 100vh no genera scroll sobrante */
-  margin: 0;
-  background: #090979;
-  background: linear-gradient(
-    0deg,
-    rgba(9, 9, 121, 1) 52%,
-    rgba(0, 212, 255, 1) 100%
-  );
+/* Colores: se escriben una vez y se usan con var() */
+:root {
+  --color-fondo: #0b1424;
+  --color-tarjeta: #101c31;
+  --color-borde: #22375c;
+  --color-texto: #c9d4e5;
+  --color-titulo: #ffffff;
+  --color-acento: #8cbcff;
 }
 
-.contenedor-imagen {
+/* Página: centra la tarjeta en la pantalla */
+body {
+  margin: 0;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  min-height: 100vh; 
-  min-height: 100dvh; 
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: Inter, sans-serif;
 }
 
-.contenedor-clic img {
-  display: block;
-  width: clamp(8rem, min(50vw, 45dvh), 20rem);
-  max-width: 100%;
-  height: auto;
+/* Tarjeta */
+.tarjeta {
+  width: 80%;
+  max-width: 24rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--color-tarjeta);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: 2rem;
 }
-.contenedor-clic {
-  background-color: transparent;
+
+h1 {
+  color: var(--color-titulo);
+  font-family: Fredoka, sans-serif;
+  font-size: 1.75rem;
+}
+
+/* El número del contador */
+#numero {
+  color: var(--color-acento);
+  font-family: Fredoka, sans-serif;
+  font-size: 3rem;
+}
+
+/* Botón sin fondo ni borde: solo se ve la galleta */
+#boton-galleta {
+  width: 80%;
+  max-width: 15rem;
+  padding: 0;
   border: none;
-  outline: none;
+  border-radius: 50%;
+  background: none;
   cursor: pointer;
+  transition: transform 0.1s;
 }
-.acomulador-clics {
-  color: #fff;
-  font-size: clamp(2.5rem, 10vw, 4rem);
+
+/* La imagen ocupa todo el ancho del botón (así es responsive) */
+#boton-galleta img {
+  width: 100%;
 }
-.contenedor-clic:hover {
-  cursor: pointer;
+
+/* Zoom al pasar el cursor */
+#boton-galleta:hover {
+  transform: scale(1.05);
 }
-.contenedor-clic:active {
-  transform: scale(1.5);
-  transition: 0.1s;
+
+/* Se hunde al hacer clic */
+#boton-galleta:active {
+  transform: scale(0.95);
 }
